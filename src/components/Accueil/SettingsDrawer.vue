@@ -23,7 +23,7 @@ const emit = defineEmits(['update:modelValue'])
     <v-list density="compact" nav>
         <v-list-item
         prepend-icon="mdi-database-cog-outline"
-        title="Mode d'éxecution"
+        title="Modes d'éxecution"
         value="mode"
         @click="emit('update:modelValue', false)"
         ></v-list-item>

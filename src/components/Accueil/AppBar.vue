@@ -3,7 +3,7 @@ const props = defineProps({
   theme: String
 })
 
-const emit = defineEmits(['update:theme', 'open-circuits', 'open-settings'])
+const emit = defineEmits(['update:theme', 'open-settings'])
 
 function changeMode() {
   emit('update:theme', props.theme === 'light' ? 'dark' : 'light')
@@ -12,24 +12,31 @@ function changeMode() {
 </script>
 
 <template>
-  <v-app-bar class="px-3">
-    <v-btn
-      icon='mdi-map-legend'
-      
-      slim
-      @click="$emit('open-circuits')"
-    ></v-btn>
+  <v-app-bar >
+    <v-icon
+      class="ma-2"
+      color="green-darken-2"
+      icon="mdi-web-check"
+    ></v-icon>
 
     <v-spacer></v-spacer>
-    <v-chip color="blue" variant="outlined" class="ma-2">
-      DEV
-    </v-chip>
-    <v-chip color="orange" variant="outlined" class="ma-2">
-      Version-1.0.1
-    </v-chip>
-    <v-chip color="red" variant="outlined" class="ma-2">
-      Debug
-    </v-chip>
+    <v-icon
+      show="false"
+      class="ma-2"
+      color="blue-darken-2"
+      icon="mdi-tools"
+    ></v-icon>
+
+    <v-btn color="green" variant="text" class="ma-2">
+      Environnement : OK
+    </v-btn>
+
+    <v-icon
+      class="ma-2"
+      color="purple"
+      icon="mdi-bug"
+    ></v-icon>
+
     <v-spacer></v-spacer>
     
     
@@ -44,8 +51,8 @@ function changeMode() {
       @click="$emit('open-settings')"
     ></v-btn>
     <v-btn
-      icon='mdi-close'
-      slim 
+      color="red"
+      icon='mdi-exit-to-app'
     ></v-btn>
   </v-app-bar>
 </template>

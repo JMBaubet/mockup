@@ -14,7 +14,7 @@ export default {
       container: this.$refs.mapContainer,
       style: "mapbox://styles/mapbox/standard",
       zoom: 5.15,
-      center: [-1.05, 43.7] 
+      center: [2., 43.7] 
     });
 
     // assign the map instance to this component's map property
